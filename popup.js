@@ -85,11 +85,13 @@ function scrapeBusinessInfo() {
 }
 
 async function saveRow(spreadsheetId, sheetName) {
-  const url   = $('url').value.trim();
-  const name  = $('name').value.trim();
-  const phone = $('phone').value.trim();
-  const email = $('email').value.trim();
-  const date  = new Date().toLocaleDateString('en-GB'); // DD/MM/YYYY
+  const url       = $('url').value.trim();
+  const name      = $('name').value.trim();
+  const phone     = $('phone').value.trim();
+  const email     = $('email').value.trim();
+  const industry  = $('industry').value.trim();
+  const structure = $('structure').value;
+  const date      = new Date().toLocaleDateString('en-GB'); // DD/MM/YYYY
 
   if (!url) {
     $('url').classList.add('required-empty');
@@ -101,7 +103,7 @@ async function saveRow(spreadsheetId, sheetName) {
   $('save-btn').disabled = true;
   setStatus('Saving…', 'loading');
 
-  const row = [url, name, phone, email, date];
+  const row = [url, name, phone, email, industry, structure, date];
 
   const response = await chrome.runtime.sendMessage({
     action: 'appendRow',

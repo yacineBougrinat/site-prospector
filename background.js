@@ -10,22 +10,38 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 async function handleAppend({ spreadsheetId, sheetName, row }) {
-  const token = await getAuthToken();
-  const range = encodeURIComponent(`${sheetName}!A:E`);
+  let token;
+  try {
+    token = await getAuthToken();
+  } catch (err) {
+    throw new Error(`Auth failed: ${err.message}`);
+  }
+
+  const range = encodeURIComponent(`${sheetName}!A:G`);
   const url = `${SHEETS_API}/${spreadsheetId}/values/${range}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
 
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({ values: [row] })
-  });
+  let res;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ values: [row] })
+    });
+  } catch (err) {
+    throw new Error(`Network error: ${err.message}`);
+  }
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    throw new Error(body.error?.message || `Sheets API error ${res.status}`);
+    const msg = body.error?.message || `HTTP ${res.status}`;
+    // Clear cached token on auth errors so next attempt re-authenticates
+    if (res.status === 401 || res.status === 403) {
+      chrome.identity.removeCachedAuthToken({ token }, () => {});
+    }
+    throw new Error(`Sheets API: ${msg}`);
   }
 
   return { success: true };

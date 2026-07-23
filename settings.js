@@ -9,7 +9,10 @@ async function init() {
 }
 
 async function save() {
-  const spreadsheetId = $('spreadsheet-id').value.trim();
+  const raw = $('spreadsheet-id').value.trim();
+  // Accept either a full URL or a bare ID
+  const urlMatch = raw.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+  const spreadsheetId = urlMatch ? urlMatch[1] : raw;
   const sheetName     = $('sheet-name').value.trim() || 'Sheet1';
 
   if (!spreadsheetId) {

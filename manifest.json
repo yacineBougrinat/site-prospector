@@ -21,7 +21,7 @@
   },
   "options_page": "settings.html",
   "oauth2": {
-    "client_id": "PASTE_YOUR_CLIENT_ID_HERE.apps.googleusercontent.com",
+    "client_id": "969494488547-5poab60kdto089rh040hcvlms3qs4hj0.apps.googleusercontent.com",
     "scopes": [
       "https://www.googleapis.com/auth/spreadsheets"
     ]

@@ -80,6 +80,23 @@
       border-color: #f87171;
     }
 
+    select {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: #1a1a2e;
+      background: #f8fafc;
+      outline: none;
+      transition: border-color 0.15s;
+      width: 100%;
+    }
+
+    select:focus {
+      border-color: #6366f1;
+      background: #fff;
+    }
+
     .save-btn {
       margin: 0 16px 14px;
       width: calc(100% - 32px);
@@ -153,6 +170,19 @@
       <div class="field">
         <label>Email</label>
         <input id="email" type="email" placeholder="Not found" />
+      </div>
+      <div class="field">
+        <label>Industry</label>
+        <input id="industry" type="text" placeholder="e.g. Dental" />
+      </div>
+      <div class="field">
+        <label>Structure</label>
+        <select id="structure">
+          <option value="">Unknown</option>
+          <option value="Solo">Solo</option>
+          <option value="Group">Group</option>
+          <option value="Multi-location">Multi-location</option>
+        </select>
       </div>
     </div>
 
